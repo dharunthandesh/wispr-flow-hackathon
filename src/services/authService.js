@@ -87,15 +87,23 @@ export async function loginWithBackend({ username, password }) {
   return session;
 }
 
-export function isDemoAuthEnabled() {
+export function isDemoAuthEnabled({ backendReachable = false } = {}) {
   if (typeof import.meta !== 'undefined' && import.meta.env) {
-    return Boolean(import.meta.env.DEV || import.meta.env.VITE_ENABLE_DEMO_AUTH === 'true');
+    if (import.meta.env.DEV || import.meta.env.VITE_ENABLE_DEMO_AUTH === 'true') {
+      return true;
+    }
+    // In standalone static builds (e.g. Vercel without VITE_API_BASE_URL and no backend reachable),
+    // allow Local Offline Demo Mode so the PWA remains accessible without locking out the user.
+    const hasConfiguredRemoteApi = Boolean(import.meta.env.VITE_API_BASE_URL);
+    if (!hasConfiguredRemoteApi && !backendReachable) {
+      return true;
+    }
   }
   return false;
 }
 
-export function startLocalDemoSession(profileId) {
-  if (!isDemoAuthEnabled()) {
+export function startLocalDemoSession(profileId, options = {}) {
+  if (!isDemoAuthEnabled(options)) {
     throw new Error('DEMO_AUTH_DISABLED_IN_PRODUCTION');
   }
   const profile = DEMO_PROFILES.find((p) => p.id === profileId) || DEMO_PROFILES[0];

@@ -33,9 +33,11 @@ export default function LoginScreen({ lang, onToggleLanguage, backendReachable, 
   };
 
   const handleQuickDemo = (profileId) => {
-    const session = startLocalDemoSession(profileId);
+    const session = startLocalDemoSession(profileId, { backendReachable });
     onAuthenticated(session);
   };
+
+  const demoAllowed = isDemoAuthEnabled({ backendReachable });
 
   return (
     <div className="min-h-screen bg-[#F6F8F6] flex flex-col items-center justify-center p-4">
@@ -72,7 +74,7 @@ export default function LoginScreen({ lang, onToggleLanguage, backendReachable, 
               {t(lang, 'demoModeNotice')}
             </p>
 
-            {isDemoAuthEnabled() ? (
+            {demoAllowed ? (
               <div className="space-y-3">
                 {DEMO_PROFILES.map((prof) => (
                   <button

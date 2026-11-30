@@ -25,6 +25,14 @@
 
 ## Local Development Setup
 
+### 0. One-Command Docker Startup (No `.env` or API Keys Required)
+```powershell
+docker compose up --build
+```
+- **App URL:** `http://localhost:3000`
+- **Backend API:** `http://localhost:8000/api/health` (proxied automatically at `http://localhost:3000/api/...`)
+- **Database:** PostgreSQL 16 (automatically initialized with Alembic migrations and demo data)
+
 ### 1. Frontend PWA
 ```powershell
 npm install

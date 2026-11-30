@@ -1,0 +1,29 @@
+{
+  "name": "asha-udhavi",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ASHA Udhavi - Voice-first offline-capable healthcare assistant PWA for ASHA workers",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "lucide-react": "^1.47.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.2.2",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "fake-indexeddb": "^6.2.5",
+    "jsdom": "^31.0.1",
+    "tailwindcss": "^4.2.2",
+    "vite": "^8.0.3",
+    "vitest": "^4.1.2"
+  }
+}
